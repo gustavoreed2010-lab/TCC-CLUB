@@ -1,0 +1,500 @@
+/* =========================================
+   CLUB DA BARBA
+   PAINEL ADMINISTRATIVO
+   Identidade: preto, grafite e dourado
+========================================= */
+
+:root {
+  --preto: #090909;
+  --preto-suave: #101010;
+  --grafite: #181818;
+  --grafite-claro: #222222;
+  --dourado: #D5B477;
+  --dourado-escuro: #B89558;
+  --branco: #FFFFFF;
+  --texto: #E8E5DF;
+  --cinza: #B9B5AD;
+  --borda: rgba(213, 180, 119, 0.22);
+  --vermelho: #E36B6B;
+  --verde: #77C99A;
+  --amarelo: #E8C46B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--preto);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================
+   ESTRUTURA
+========================================= */
+
+.pagina-admin {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.admin-container {
+  width: min(1500px, 94%);
+  margin: 0 auto;
+  padding: 45px 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   LOGIN
+========================================= */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(213, 180, 119, 0.10),
+      transparent 40%
+    ),
+    var(--preto);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 42px 35px;
+  background: var(--grafite);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.logo-admin {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  border: 1px solid var(--dourado);
+  border-radius: 50%;
+  color: var(--dourado);
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.login-card h1 {
+  text-align: center;
+  font-family: Georgia, serif;
+  color: var(--dourado);
+  font-size: 28px;
+}
+
+.subtitulo {
+  text-align: center;
+  color: var(--cinza);
+  font-size: 13px;
+  margin: 9px 0 32px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--texto);
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  outline: none;
+  color: var(--branco);
+  background: var(--preto-suave);
+}
+
+.login-card input:focus {
+  border-color: var(--dourado);
+}
+
+.login-card button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 8px;
+  background: var(--dourado);
+  color: var(--preto);
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.login-card button:hover {
+  background: var(--dourado-escuro);
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.topo-admin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.identificacao {
+  color: var(--dourado);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.topo-admin h1 {
+  margin-top: 10px;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 36px);
+}
+
+.topo-admin p {
+  margin-top: 8px;
+  color: var(--cinza);
+  font-size: 14px;
+}
+
+.btn-sair {
+  padding: 11px 22px;
+  border: 1px solid var(--borda);
+  border-radius: 7px;
+  color: var(--dourado);
+  background: transparent;
+}
+
+.btn-sair:hover {
+  background: var(--grafite-claro);
+}
+
+/* =========================================
+   RESUMO
+========================================= */
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 32px 0;
+}
+
+.resumo-card {
+  padding: 23px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--grafite);
+}
+
+.resumo-card span {
+  display: block;
+  color: var(--cinza);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.resumo-card strong {
+  display: block;
+  margin-top: 12px;
+  color: var(--dourado);
+  font-size: 30px;
+}
+
+/* =========================================
+   AGENDAMENTOS
+========================================= */
+
+.agendamentos-admin {
+  padding: 27px;
+  background: var(--grafite);
+  border: 1px solid var(--borda);
+  border-radius: 13px;
+}
+
+.cabecalho-secao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.cabecalho-secao h2 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+
+.cabecalho-secao p {
+  margin-top: 7px;
+  color: var(--cinza);
+  font-size: 13px;
+}
+
+.cabecalho-secao button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  background: var(--dourado);
+  color: var(--preto);
+  font-weight: bold;
+}
+
+.cabecalho-secao button:hover {
+  background: var(--dourado-escuro);
+}
+
+/* =========================================
+   FILTROS
+========================================= */
+
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filtros input,
+.filtros select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--borda);
+  border-radius: 7px;
+  outline: none;
+  background: var(--preto-suave);
+  color: var(--texto);
+}
+
+.filtros input:focus,
+.filtros select:focus {
+  border-color: var(--dourado);
+}
+
+/* =========================================
+   TABELA
+========================================= */
+
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+}
+
+table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+}
+
+thead {
+  background: var(--preto-suave);
+}
+
+th {
+  padding: 15px 13px;
+  color: var(--dourado);
+  text-align: left;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 13px;
+  border-top: 1px solid var(--borda);
+  color: var(--texto);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+td[colspan] {
+  padding: 25px;
+  text-align: center;
+  color: var(--cinza);
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+.status {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status-confirmado {
+  color: var(--verde);
+  background: rgba(119, 201, 154, 0.12);
+}
+
+.status-pendente {
+  color: var(--amarelo);
+  background: rgba(232, 196, 107, 0.12);
+}
+
+.status-cancelado {
+  color: var(--vermelho);
+  background: rgba(227, 107, 107, 0.12);
+}
+
+/* =========================================
+   AÇÕES
+========================================= */
+
+.acoes {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.acoes button {
+  padding: 7px 9px;
+  border: 1px solid var(--borda);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--texto);
+  font-size: 11px;
+}
+
+.acoes button:hover {
+  background: var(--grafite-claro);
+}
+
+.acoes .btn-cancelar {
+  color: var(--vermelho);
+  border-color: rgba(227, 107, 107, 0.35);
+}
+
+.acoes .btn-excluir {
+  color: var(--cinza);
+}
+
+/* =========================================
+   MENSAGENS
+========================================= */
+
+.mensagem {
+  min-height: 18px;
+  margin: 10px 0;
+  color: var(--cinza);
+  font-size: 13px;
+}
+
+.erro {
+  color: var(--vermelho);
+}
+
+.sucesso {
+  color: var(--verde);
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.rodape-admin {
+  padding: 30px 0 5px;
+  text-align: center;
+  color: var(--cinza);
+  font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+  .resumo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-container {
+    width: 92%;
+    padding: 28px 0;
+  }
+
+  .topo-admin {
+    align-items: flex-start;
+  }
+
+  .topo-admin h1 {
+    font-size: 25px;
+  }
+
+  .resumo {
+    gap: 10px;
+  }
+
+  .resumo-card {
+    padding: 16px;
+  }
+
+  .resumo-card strong {
+    font-size: 25px;
+  }
+
+  .agendamentos-admin {
+    padding: 17px;
+  }
+
+  .cabecalho-secao {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .login-card {
+    padding: 35px 24px;
+  }
+}

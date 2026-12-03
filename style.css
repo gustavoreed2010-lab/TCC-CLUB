@@ -1,0 +1,2827 @@
+/* =========================================
+   CLUB DA BARBA
+   Identidade visual: preto, grafite e dourado
+========================================= */
+
+/* VARIÁVEIS */
+
+:root {
+  --preto: #090909;
+  --preto-suave: #101010;
+  --grafite: #181818;
+  --grafite-claro: #222222;
+
+  --dourado: #D5B477;
+  --dourado-escuro: #B89558;
+  --champagne: #F1E6CE;
+
+  --branco: #FFFFFF;
+  --texto: #E8E5DF;
+  --cinza: #B9B5AD;
+  --cinza-escuro: #77736C;
+
+  --borda: rgba(213, 180, 119, 0.22);
+
+  --fonte-titulo: "Fraunces", Georgia, serif;
+  --fonte-texto: "Albert Sans", Arial, sans-serif;
+
+  --largura: 1160px;
+  --raio: 14px;
+
+  --sombra: 0 15px 45px rgba(0, 0, 0, 0.28);
+}
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--preto);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--fonte-texto);
+}
+
+button,
+input,
+select,
+textarea {
+  font-size: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--dourado);
+  color: var(--preto);
+}
+
+/* ESTRUTURA */
+
+.wrap {
+  width: min(var(--largura), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.estreito {
+  max-width: 780px;
+}
+
+.sec {
+  padding: 105px 0;
+  background: var(--preto);
+}
+
+.grafite {
+  background: var(--grafite);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--branco);
+  line-height: 1.15;
+}
+
+h1,
+h2 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  max-width: 760px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+p {
+  color: var(--cinza);
+}
+
+.sobretitulo {
+  color: var(--dourado);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.sub {
+  max-width: 700px;
+  color: var(--cinza);
+  font-size: 1.02rem;
+  margin-bottom: 38px;
+}
+
+.cabecalho-sec {
+  margin-bottom: 45px;
+}
+
+.cabecalho-sec .sub {
+  margin-bottom: 0;
+}
+
+/* ACESSIBILIDADE: FOCO */
+
+:focus-visible {
+  outline: 3px solid var(--dourado);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: 15px;
+  top: -100px;
+  z-index: 9999;
+  background: var(--dourado);
+  color: var(--preto);
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.skip:focus {
+  top: 15px;
+}
+
+/* CABEÇALHO */
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(9, 9, 9, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.barra {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--branco);
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.marca img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+
+#menu {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+#menu a {
+  color: var(--cinza);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+#menu a:hover {
+  color: var(--dourado);
+}
+
+.ico {
+  display: none;
+  border: 1px solid var(--borda);
+  background: transparent;
+  color: var(--dourado);
+  font-size: 1.35rem;
+  border-radius: 8px;
+  padding: 5px 11px;
+}
+
+/* BOTÕES */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 50px;
+  padding: 13px 23px;
+
+  border: 1px solid var(--dourado);
+  border-radius: 7px;
+
+  background: var(--dourado);
+  color: var(--preto);
+
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--champagne);
+  border-color: var(--champagne);
+  transform: translateY(-2px);
+}
+
+.btn-pequeno {
+  min-height: 40px;
+  padding: 9px 17px;
+  font-size: 0.82rem;
+}
+
+.btn.vazio {
+  background: transparent;
+  color: var(--dourado);
+}
+
+.btn.vazio:hover {
+  background: rgba(213, 180, 119, 0.1);
+}
+
+.btn-largo {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 660px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 9, 9, 0.96) 0%,
+      rgba(9, 9, 9, 0.82) 35%,
+      rgba(9, 9, 9, 0.48) 70%,
+      rgba(9, 9, 9, 0.35) 100%
+    ),
+    url("./barbearia-fundo.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* CONTEÚDO */
+.hero-conteudo {
+  position: relative;
+  z-index: 1;
+  padding: 100px 0;
+}
+
+.hero h1 {
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  max-width: 750px;
+  margin-bottom: 25px;
+  line-height: 0.98;
+}
+
+.hero h1 em {
+  color: var(--dourado);
+  font-weight: 600;
+}
+
+.lead {
+  max-width: 560px;
+  color: #D1CEC8;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 24px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 7px 13px;
+  border: 1px solid var(--borda);
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status.aberto {
+  color: #A7D7A4;
+  border-color: rgba(115, 190, 110, 0.35);
+}
+
+.status.fechado {
+  color: #F0A6A6;
+  border-color: rgba(220, 100, 100, 0.35);
+}
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  list-style: none;
+  margin-top: 43px;
+}
+
+.selos li {
+  color: var(--cinza);
+  font-size: 0.83rem;
+}
+
+.selos li::before {
+  content: "✦";
+  color: var(--dourado);
+  margin-right: 8px;
+}
+
+/* ATENDIMENTO */
+
+.atendimento {
+  background:
+    linear-gradient(
+      180deg,
+      #121212,
+      #181818
+    );
+}
+
+.atendimento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.diferencial {
+  padding: 30px 24px;
+  min-height: 255px;
+
+  background: #202020;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--raio);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.diferencial:hover {
+  transform: translateY(-5px);
+  border-color: var(--borda);
+}
+
+.numero {
+  display: block;
+  color: var(--dourado);
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  margin-bottom: 24px;
+}
+
+.diferencial h3 {
+  margin-bottom: 13px;
+}
+
+.diferencial p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.atendimento-final {
+  max-width: 800px;
+  margin-top: 35px;
+  padding-left: 18px;
+  border-left: 2px solid var(--dourado);
+  color: var(--champagne);
+}
+
+/* EQUIPE */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card-equipe {
+  overflow: hidden;
+  background: var(--grafite);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--raio);
+  transition: transform 0.25s ease;
+}
+
+.card-equipe:hover {
+  transform: translateY(-5px);
+}
+
+.card-equipe img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  object-position: center 30%;
+  background: var(--grafite-claro);
+}
+
+.card-equipe .conteudo {
+  padding: 22px;
+}
+
+.card-equipe h3 {
+  color: var(--branco);
+  margin-bottom: 7px;
+}
+
+.card-equipe p {
+  font-size: 0.9rem;
+}
+
+.card-equipe .btn {
+  margin-top: 18px;
+  width: 100%;
+}
+
+/* SERVIÇOS */
+
+.servicos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.servico-card {
+  position: relative;
+  padding: 27px;
+  min-height: 205px;
+
+  background: #222222;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--raio);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.servico-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--dourado);
+}
+
+.servico-card h3 {
+  color: var(--branco);
+  margin-bottom: 12px;
+}
+
+.servico-card p {
+  font-size: 0.9rem;
+}
+
+.servico-preco {
+  display: block;
+  color: var(--dourado);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 22px;
+}
+
+.aviso-servicos {
+  margin-top: 28px;
+  padding: 20px 23px;
+  border-left: 3px solid var(--dourado);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.aviso-servicos strong {
+  display: block;
+  color: var(--champagne);
+  margin-bottom: 5px;
+}
+
+.aviso-servicos p {
+  font-size: 0.88rem;
+}
+
+/* FORMULÁRIOS */
+
+.cartao {
+  padding: 34px;
+  background: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+
+.campo {
+  margin-bottom: 23px;
+}
+
+.campo label,
+.campo > .rot {
+  display: block;
+  color: var(--champagne);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.passo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 10px;
+
+  background: rgba(213, 180, 119, 0.13);
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+
+  color: var(--dourado);
+  font-size: 0.8rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea,
+#pagamento {
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 14px;
+
+  color: var(--branco);
+  background: #242424;
+
+  border: 1px solid #454545;
+  border-radius: 7px;
+
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus,
+#pagamento:focus {
+  border-color: var(--dourado);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: #A6A29A;
+}
+
+.campo select option {
+  background: #242424;
+  color: var(--branco);
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.campo small {
+  display: block;
+  margin-top: 8px;
+  color: var(--cinza);
+  font-size: 0.8rem;
+}
+
+.dica {
+  font-size: 0.88rem;
+  color: var(--cinza);
+}
+
+.legenda-horarios {
+  margin-top: 12px;
+  font-size: 0.78rem;
+}
+
+/* HORÁRIOS */
+
+.horas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.hora {
+  min-height: 43px;
+  border: 1px solid #555;
+  border-radius: 7px;
+  background: #242424;
+  color: var(--texto);
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.hora:hover:not(:disabled) {
+  border-color: var(--dourado);
+  color: var(--dourado);
+}
+
+.hora.selecionado {
+  background: var(--dourado);
+  color: var(--preto);
+  border-color: var(--dourado);
+}
+
+.hora:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* PREFERÊNCIAS */
+
+.preferencias {
+  margin: 32px 0 24px;
+  padding: 24px;
+
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.preferencias legend {
+  padding: 0 8px;
+  color: var(--champagne);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.ajuda {
+  font-size: 0.86rem;
+  margin-bottom: 18px;
+}
+
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  margin: 13px 0;
+  color: var(--texto);
+  font-size: 0.91rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.opcao input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--dourado);
+  flex-shrink: 0;
+}
+
+.observacoes {
+  margin-top: 25px;
+}
+
+.privacidade {
+  font-size: 0.77rem;
+  margin-top: 12px;
+}
+
+/* MENSAGENS */
+
+.erro {
+  color: #FFB3B3;
+  background: rgba(190, 50, 50, 0.13);
+  border: 1px solid rgba(230, 90, 90, 0.3);
+  border-radius: 7px;
+  padding: 12px;
+  margin-bottom: 18px;
+}
+
+.nota-form {
+  margin-top: 17px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--cinza);
+}
+
+/* CONFIRMAÇÃO */
+
+.confirmacao,
+.ok {
+  margin-top: 24px;
+}
+
+.confirmacao h3,
+.ok h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.8rem;
+  margin-bottom: 22px;
+}
+
+.confirmacao dl {
+  margin-bottom: 25px;
+}
+
+.confirmacao dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.confirmacao dt {
+  color: var(--cinza);
+}
+
+.confirmacao dd {
+  color: var(--champagne);
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ok {
+  border-color: rgba(125, 190, 120, 0.3);
+}
+
+.ok h3 {
+  color: #B6E2AD;
+}
+
+/* GALERIA */
+
+.galeria {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 17px;
+  margin-top: 40px;
+}
+
+.galeria img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: var(--raio);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.galeria img:hover {
+  transform: scale(1.015);
+}
+
+/* FEEDBACKS */
+
+.feedback-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 45px;
+  align-items: start;
+}
+
+.feedback-form {
+  margin-top: 25px;
+}
+
+.feedback-lista {
+  padding-top: 10px;
+}
+
+.feedback-lista h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.7rem;
+  margin-bottom: 20px;
+}
+
+.feedback-item {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feedback-item strong {
+  color: var(--champagne);
+}
+
+.feedback-estrelas {
+  color: var(--dourado);
+  letter-spacing: 3px;
+  margin: 7px 0;
+}
+
+.feedback-item p {
+  font-size: 0.9rem;
+}
+
+/* CONTATO */
+
+.contato-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.info {
+  list-style: none;
+  margin: 32px 0;
+}
+
+.info li {
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.info b {
+  display: block;
+  color: var(--champagne);
+  margin-bottom: 4px;
+}
+
+.info span {
+  color: var(--cinza);
+  font-size: 0.92rem;
+}
+
+.fachada {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: var(--raio);
+  border: 1px solid var(--borda);
+}
+
+/* REDES SOCIAIS */
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px 15px;
+
+  color: var(--champagne);
+  background: #1A1A1A;
+  border: 1px solid rgba(213, 180, 119, 0.2);
+  border-radius: 8px;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.social-link:hover {
+  color: var(--preto);
+  background: var(--dourado);
+}
+
+.social-link svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+/* RODAPÉ */
+
+footer {
+  padding: 30px 0;
+  background: #050505;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+footer .wrap {
+  color: var(--cinza);
+  font-size: 0.83rem;
+}
+
+/* PAINEL DE ACESSIBILIDADE */
+
+.acessibilidade {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1500;
+}
+
+.acessibilidade-botao {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 13px 17px;
+  border: 1px solid var(--dourado);
+  border-radius: 30px;
+
+  color: var(--preto);
+  background: var(--dourado);
+
+  font-weight: 700;
+  box-shadow: var(--sombra);
+}
+
+.acessibilidade-painel {
+  position: absolute;
+  right: 0;
+  bottom: 65px;
+
+  width: min(320px, calc(100vw - 40px));
+  max-height: 75vh;
+  overflow-y: auto;
+
+  padding: 23px;
+  background: #191919;
+  border: 1px solid var(--borda);
+  border-radius: 13px;
+  box-shadow: var(--sombra);
+}
+
+.acessibilidade-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.acessibilidade-topo h2 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.acessibilidade-topo button {
+  border: 0;
+  background: transparent;
+  color: var(--champagne);
+  font-size: 1.2rem;
+  padding: 5px;
+}
+
+.acessibilidade-painel > p {
+  font-size: 0.83rem;
+  margin: 12px 0 20px;
+}
+
+.acessibilidade-grupo {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.acessibilidade-grupo h3 {
+  color: var(--dourado);
+  font-size: 0.9rem;
+}
+
+.acessibilidade-grupo button,
+.acessibilidade-reset {
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #444;
+  border-radius: 7px;
+  background: #252525;
+  color: var(--texto);
+}
+
+.acessibilidade-grupo button[aria-pressed="true"] {
+  border-color: var(--dourado);
+  background: rgba(213, 180, 119, 0.13);
+}
+
+.acessibilidade-reset {
+  width: 100%;
+  text-align: center;
+  color: var(--dourado);
+}
+
+.nota-acessibilidade {
+  margin-top: 15px;
+  font-size: 0.76rem;
+}
+
+/* MODOS DE ACESSIBILIDADE */
+
+body.alto-contraste {
+  --preto: #000000;
+  --preto-suave: #000000;
+  --grafite: #000000;
+  --grafite-claro: #111111;
+  --texto: #FFFFFF;
+  --cinza: #FFFFFF;
+  --dourado: #FFFF00;
+  --champagne: #FFFFFF;
+  --borda: #FFFF00;
+}
+
+body.leitura-confortavel {
+  letter-spacing: 0.025em;
+  line-height: 1.85;
+}
+
+body.leitura-confortavel p {
+  line-height: 1.9;
+}
+
+body.reduzir-movimento *,
+body.reduzir-movimento *::before,
+body.reduzir-movimento *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* AJUSTE DO TAMANHO DA FONTE */
+
+html.texto-grande {
+  font-size: 120%;
+}
+
+body.texto-grande {
+  font-size: 120%;
+}
+
+body.texto-grande p,
+body.texto-grande li,
+body.texto-grande label,
+body.texto-grande a,
+body.texto-grande button,
+body.texto-grande input,
+body.texto-grande select,
+body.texto-grande textarea {
+  font-size: 1.2em !important;
+}
+
+body.texto-pequeno {
+  font-size: 90%;
+}
+
+/* VLibras */
+
+[vw] {
+  z-index: 1400 !important;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1050px) {
+
+  #menu {
+    gap: 13px;
+  }
+
+  #menu a {
+    font-size: 0.78rem;
+  }
+
+  .atendimento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .servicos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* TABLETS E CELULARES */
+
+@media (max-width: 760px) {
+
+  .wrap {
+    width: min(100% - 32px, var(--largura));
+  }
+
+  .sec {
+    padding: 75px 0;
+  }
+
+  .barra {
+    min-height: 70px;
+  }
+
+  .marca {
+    font-size: 1rem;
+  }
+
+  .marca img {
+    width: 37px;
+    height: 37px;
+  }
+
+  .barra > .btn {
+    display: none;
+  }
+
+  .ico {
+    display: block;
+  }
+
+  #menu {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    padding: 10px 20px 20px;
+
+    background: #101010;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  #menu.aberto {
+    display: flex;
+  }
+
+  #menu a {
+    padding: 13px 5px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .hero {
+    min-height: 570px;
+  }
+
+  .hero::before {
+    width: 320px;
+    height: 320px;
+    right: -180px;
+  }
+
+  .hero-conteudo {
+    padding: 85px 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.3rem, 14vw, 5rem);
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+
+  .selos {
+    gap: 10px 18px;
+    margin-top: 30px;
+  }
+
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .card-equipe img {
+    height: 240px;
+  }
+
+  .galeria {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .galeria img {
+    height: 220px;
+  }
+
+  .galeria img:first-child {
+    grid-column: 1 / -1;
+    height: 280px;
+  }
+
+  .feedback-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .contato-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .fachada {
+    height: 300px;
+  }
+
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 480px) {
+
+  .wrap {
+    width: calc(100% - 28px);
+  }
+
+  .sec {
+    padding: 62px 0;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+  }
+
+  .sub {
+    font-size: 0.94rem;
+  }
+
+  .hero {
+    min-height: 550px;
+  }
+
+  .hero h1 {
+    font-size: 3.35rem;
+  }
+
+  .hero .acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .btn {
+    width: 100%;
+  }
+
+  .atendimento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .diferencial {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .grade {
+    grid-template-columns: 1fr;
+  }
+
+  .card-equipe img {
+    height: 300px;
+  }
+
+  .servicos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .servico-card {
+    min-height: 175px;
+  }
+
+  .cartao {
+    padding: 23px 17px;
+  }
+
+  .preferencias {
+    padding: 18px 13px;
+  }
+
+  .horas {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .hora {
+    min-height: 42px;
+    font-size: 0.88rem;
+  }
+
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria img,
+  .galeria img:first-child {
+    grid-column: auto;
+    height: 250px;
+  }
+
+  .social-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .social-link {
+    justify-content: center;
+  }
+
+  .confirmacao dl div {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .confirmacao dd {
+    text-align: left;
+  }
+
+  .acessibilidade {
+    right: 12px;
+    bottom: 12px;
+  }
+
+}
+
+/* IMPRESSÃO */
+
+@media print {
+
+  .topo,
+  .acessibilidade,
+  .social-links,
+  .btn,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .sec,
+  .cartao {
+    background: white;
+    color: black;
+    box-shadow: none;
+  }
+
+  p,
+  h1,
+  h2,
+  h3 {
+    color: black;
+  }
+
+}
+
+/* Calendário - Club da Barba */
+input[type="date"] {
+  color: #C9A45C;
+  background-color: #171717;
+  border-radius: 8px;
+  padding: 12px;
+  color-scheme: dark;
+}
+
+/* Apenas o ícone do calendário */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: brightness(0) saturate(100%)
+    invert(72%) sepia(45%) saturate(600%)
+    hue-rotate(5deg) brightness(95%);
+  cursor: pointer;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  color: #999999;
+}
+
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  color: #999999;
+}
+
+/* MEUS AGENDAMENTOS E CANCELAMENTO */
+
+.meus-agendamentos {
+  margin-top: 24px;
+}
+
+.meus-agendamentos h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.agendamento-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.agendamento-card:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.agendamento-info strong {
+  display: block;
+  color: var(--champagne);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.agendamento-info span {
+  display: block;
+  color: var(--cinza);
+  font-size: 0.88rem;
+}
+
+.btn-cancelar {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(240, 120, 120, 0.45);
+  border-radius: 7px;
+  background: rgba(190, 50, 50, 0.14);
+  color: #FFB3B3;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-cancelar:hover {
+  background: rgba(210, 60, 60, 0.28);
+  border-color: #FF8A8A;
+  color: #FFFFFF;
+}
+
+@media (max-width: 480px) {
+  .ok .acoes .btn-cancelar {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   MELHORIA 01 — CABEÇALHO
+========================================= */
+
+.topo {
+  background: rgba(9, 9, 9, 0.97);
+  border-bottom: 1px solid rgba(213, 180, 119, 0.14);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.16);
+}
+
+.barra {
+  min-height: 86px;
+  gap: 28px;
+}
+
+.marca {
+  gap: 13px;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  transition: opacity 0.25s ease;
+}
+
+.marca:hover {
+  opacity: 0.82;
+}
+
+.marca img {
+  width: 46px;
+  height: 46px;
+}
+
+#menu {
+  gap: 25px;
+}
+
+#menu a {
+  position: relative;
+  padding: 8px 0;
+  font-size: 0.84rem;
+  letter-spacing: 0.015em;
+  transition: color 0.25s ease;
+}
+
+#menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  width: 0;
+  height: 1px;
+  background: var(--dourado);
+  transition: width 0.25s ease;
+}
+
+#menu a:hover {
+  color: var(--champagne);
+}
+
+#menu a:hover::after {
+  width: 100%;
+}
+
+.barra > .btn {
+  box-shadow: 0 4px 15px rgba(213, 180, 119, 0.12);
+}
+
+.barra > .btn:hover {
+  box-shadow: 0 6px 20px rgba(213, 180, 119, 0.2);
+}
+
+/* CABEÇALHO NO CELULAR */
+
+@media (max-width: 760px) {
+
+  .barra {
+    min-height: 70px;
+  }
+
+  .marca {
+    font-size: 1.08rem;
+  }
+
+  .marca img {
+    width: 40px;
+    height: 40px;
+  }
+
+  #menu {
+    top: 70px;
+    padding: 12px 22px 20px;
+  }
+
+  #menu a {
+    padding: 14px 5px;
+  }
+
+  .ico {
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .ico:hover {
+    background: rgba(213, 180, 119, 0.1);
+    border-color: var(--dourado);
+  }
+
+}
+
+/* =========================================
+   MELHORIA 02 — SEÇÃO INICIAL
+========================================= */
+
+.hero {
+  min-height: 640px;
+  padding-top: 85px;
+  padding-bottom: 55px;
+}
+
+.hero h1 {
+  max-width: 720px;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.hero p {
+  max-width: 510px;
+  line-height: 1.8;
+}
+
+/* Ajustes para telas menores */
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 570px;
+    padding-top: 65px;
+    padding-bottom: 40px;
+  }
+
+  .hero h1 {
+    line-height: 1.02;
+  }
+
+  .hero p {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   MELHORIA 03 — CARDS DA EQUIPE E SERVIÇOS
+========================================= */
+
+/* Cards dos profissionais */
+
+.card-equipe {
+  border: 1px solid rgba(213, 180, 119, 0.16);
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #1d1d1d,
+    #111111
+  );
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card-equipe:hover {
+  transform: translateY(-6px);
+  border-color: rgba(213, 180, 119, 0.55);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+}
+
+.card-equipe img {
+  transition: transform 0.5s ease;
+}
+
+.card-equipe:hover img {
+  transform: scale(1.04);
+}
+
+/* Cards dos serviços */
+
+.servico-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(213, 180, 119, 0.16);
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    #202020,
+    #121212
+  );
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.servico-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(213, 180, 119, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Animação discreta */
+
+.card-equipe,
+.servico-card {
+  will-change: transform;
+}
+
+/* =========================================
+   MELHORIA 04 — BOTÕES
+========================================= */
+
+.btn {
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--dourado);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   MELHORIA 05 — FORMULÁRIOS
+========================================= */
+
+#form input,
+#form select,
+#form textarea,
+#formFeedback input,
+#formFeedback select,
+#formFeedback textarea {
+  width: 100%;
+  background: #141414;
+  color: var(--texto);
+  border: 1px solid rgba(213, 180, 119, 0.22);
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-family: var(--fonte-texto);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#form input:focus,
+#form select:focus,
+#form textarea:focus,
+#formFeedback input:focus,
+#formFeedback select:focus,
+#formFeedback textarea:focus {
+  outline: none;
+  border-color: var(--dourado);
+  box-shadow: 0 0 0 3px rgba(213, 180, 119, 0.10);
+}
+
+#form input::placeholder,
+#form textarea::placeholder,
+#formFeedback input::placeholder,
+#formFeedback textarea::placeholder {
+  color: #88837B;
+}
+
+#form textarea,
+#formFeedback textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#form label,
+#formFeedback label {
+  color: var(--champagne);
+}
+
+/* =========================================
+   MELHORIA 06 — HORÁRIOS
+========================================= */
+
+#horas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#horas button {
+  min-width: 82px;
+  padding: 11px 16px;
+  border: 1px solid rgba(213, 180, 119, 0.3);
+  border-radius: 9px;
+  background: #171717;
+  color: var(--texto);
+  transition: all 0.2s ease;
+}
+
+#horas button:hover {
+  border-color: var(--dourado);
+  color: var(--champagne);
+  background: rgba(213, 180, 119, 0.09);
+}
+
+#horas button:focus,
+#horas button.selecionado,
+#horas button.active {
+  background: var(--dourado);
+  color: #090909;
+  border-color: var(--dourado);
+}
+
+/* =========================================
+   MELHORIA 07 — AVALIAÇÕES
+========================================= */
+
+#listaFeedbacks {
+  display: grid;
+  gap: 16px;
+  margin-top: 25px;
+}
+
+#listaFeedbacks > * {
+  background: linear-gradient(145deg, #202020, #141414);
+  border: 1px solid rgba(213, 180, 119, 0.18);
+  border-radius: 13px;
+  padding: 20px;
+  transition: border-color 0.25s ease;
+}
+
+#listaFeedbacks > *:hover {
+  border-color: rgba(213, 180, 119, 0.5);
+}
+
+/* =========================================
+   MELHORIA 08 — MEUS AGENDAMENTOS
+========================================= */
+
+#meusAgendamentosSec {
+  margin-top: 35px;
+  padding: 25px;
+  background: #141414;
+  border: 1px solid rgba(213, 180, 119, 0.18);
+  border-radius: 16px;
+}
+
+#meusAgendamentosSec h2,
+#meusAgendamentosSec h3 {
+  color: var(--champagne);
+}
+
+#meusAgendamentosSec button {
+  transition: all 0.2s ease;
+}
+
+#meusAgendamentosSec button:hover {
+  border-color: var(--dourado);
+}
+
+/* CORREÇÃO — CHECKBOXES DO AGENDAMENTO */
+
+#form input[type="checkbox"] {
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--dourado);
+  flex: 0 0 18px;
+  cursor: pointer;
+}
+
+#form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+#form label:has(input[type="checkbox"]) input {
+  flex-shrink: 0;
+}
+
+#form label:has(input[type="checkbox"]) {
+  line-height: 1.5;
+}
+
+/* =========================================
+   MELHORIA 09 — GALERIA
+========================================= */
+
+.galeria {
+  overflow: hidden;
+}
+
+.galeria img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.4s ease;
+}
+
+.galeria img:hover {
+  transform: scale(1.045);
+  filter: brightness(1.08);
+}
+
+.galeria figure {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(213, 180, 119, 0.18);
+  background: #141414;
+}
+
+/* =========================================
+   MELHORIA 10 — CONTATO
+========================================= */
+
+.contato {
+  position: relative;
+}
+
+.contato a {
+  transition: color 0.25s ease;
+}
+
+.contato a:hover {
+  color: var(--dourado);
+}
+
+.contato img {
+  border: 1px solid rgba(213, 180, 119, 0.22);
+  border-radius: 15px;
+  transition: transform 0.35s ease;
+}
+
+.contato img:hover {
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   MELHORIA 11 — RODAPÉ
+========================================= */
+
+footer {
+  border-top: 1px solid rgba(213, 180, 119, 0.2);
+  background: #080808;
+}
+
+footer a {
+  color: var(--cinza);
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: var(--dourado);
+}
+
+footer p {
+  color: var(--cinza-escuro);
+}
+
+/* =========================================
+   MELHORIA 12 — ACABAMENTO GERAL
+========================================= */
+
+::selection {
+  background: var(--dourado);
+  color: var(--preto);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--borda);
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   MELHORIA 18 — CARTÕES DE AGENDAMENTO
+========================================= */
+
+.agendamento-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 14px;
+  background: linear-gradient(145deg, #202020, #121212);
+  border: 1px solid rgba(213, 180, 119, 0.2);
+  border-radius: 14px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.agendamento-card:hover {
+  border-color: var(--dourado);
+  transform: translateY(-2px);
+}
+
+.agendamento-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.agendamento-titulo {
+  color: var(--champagne);
+  font-size: 1rem;
+}
+
+.agendamento-info span {
+  color: var(--cinza);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.btn-cancelar {
+  padding: 10px 14px;
+  border: 1px solid rgba(213, 100, 100, 0.4);
+  border-radius: 8px;
+  background: rgba(150, 35, 35, 0.12);
+  color: #E7A2A2;
+  transition: all 0.2s ease;
+}
+
+.btn-cancelar:hover {
+  background: rgba(150, 35, 35, 0.25);
+  border-color: #D97878;
+}
+
+@media (max-width: 600px) {
+  .agendamento-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .btn-cancelar {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   MELHORIA 25 — RESUMO DA CONFIRMAÇÃO
+========================================= */
+
+#ok {
+  background: linear-gradient(145deg, #202020, #111111);
+  border: 1px solid rgba(213, 180, 119, 0.28);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+#resumoAgendamento {
+  display: grid;
+  gap: 0;
+  margin: 22px 0;
+}
+
+#resumoAgendamento > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(213, 180, 119, 0.12);
+}
+
+#resumoAgendamento dt {
+  color: var(--cinza);
+}
+
+#resumoAgendamento dd {
+  margin: 0;
+  color: var(--champagne);
+  text-align: right;
+  font-weight: 600;
+}
+
+#ok h2 {
+  color: var(--champagne);
+}
+
+@media (max-width: 600px) {
+  #ok {
+    padding: 20px;
+  }
+
+  #resumoAgendamento > div {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  #resumoAgendamento dd {
+    text-align: left;
+  }
+}
+
+/* MENSAGEM DE AGENDAMENTO CONCLUÍDO */
+
+#sucesso {
+  background: linear-gradient(145deg, #1c211b, #111510);
+  border: 1px solid rgba(130, 170, 110, 0.3);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+#sucesso h2 {
+  color: #c5d9b8;
+}
+
+#sucesso p {
+  line-height: 1.8;
+}
+
+/* MELHORIA 33 — HORÁRIO SELECIONADO */
+
+.hora.selecionado {
+  background: var(--dourado);
+  color: var(--preto);
+  border-color: var(--dourado);
+  font-weight: 700;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(213, 180, 119, 0.2);
+}
+
+.hora:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.hora:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 4px;
+}
+
+/* MELHORIA 34 — DESTAQUE DA SELEÇÃO */
+
+#horas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.hora {
+  min-width: 75px;
+  padding: 12px 16px;
+  border: 1px solid rgba(213, 180, 119, 0.25);
+  border-radius: 9px;
+  background: #171717;
+  color: var(--champagne);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.hora:not(:disabled):hover {
+  border-color: var(--dourado);
+  background: #242019;
+  transform: translateY(-2px);
+}
+
+.hora.selecionado {
+  background: var(--dourado);
+  color: #090909;
+  border-color: var(--dourado);
+  font-weight: 700;
+}
+
+.hora:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  #horas {
+    gap: 8px;
+  }
+
+  .hora {
+    flex: 1 1 65px;
+    padding: 12px 8px;
+  }
+}
+
+/* MELHORIA 35 — RESUMO DO AGENDAMENTO */
+
+#resumoAgendamento {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(213, 180, 119, 0.15);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+#resumoAgendamento > div:last-child {
+  border-bottom: none;
+}
+
+#resumoAgendamento dt {
+  font-size: 0.85rem;
+}
+
+#resumoAgendamento dd {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+/* MELHORIA 36 — BOTÕES DE AGENDAMENTO */
+
+#form button[type="submit"],
+#ok button {
+  min-height: 48px;
+  border-radius: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#form button[type="submit"]:hover,
+#ok button:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+#form button[type="submit"]:focus-visible,
+#ok button:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 4px;
+}
+
+/* MELHORIA 37 — CARTÕES DE AVALIAÇÃO */
+
+.feedback-card {
+  background: linear-gradient(145deg, #202020, #121212);
+  border: 1px solid rgba(213, 180, 119, 0.18);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 14px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.feedback-card:hover {
+  border-color: var(--dourado);
+  transform: translateY(-3px);
+}
+
+.feedback-card p {
+  color: var(--texto);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.feedback-card strong {
+  color: var(--champagne);
+}
+
+.feedback-card small {
+  color: var(--cinza);
+}
+
+/* MELHORIA 38 — ESTRELAS DAS AVALIAÇÕES */
+
+.feedback-estrelas {
+  color: var(--dourado);
+  letter-spacing: 4px;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+/* MELHORIA 39 — MENSAGENS DO SITE */
+
+#erro {
+  color: #E7A2A2;
+  background: rgba(150, 35, 35, 0.12);
+  border: 1px solid rgba(217, 120, 120, 0.25);
+  border-radius: 9px;
+  padding: 12px 15px;
+  margin-top: 12px;
+}
+
+#sucesso {
+  border-color: rgba(130, 170, 110, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* MELHORIA 41 — AVALIAÇÕES */
+
+.feedback-item {
+  background: linear-gradient(145deg, #202020, #121212);
+  border: 1px solid rgba(213, 180, 119, 0.18);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 14px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.feedback-item:hover {
+  border-color: var(--dourado);
+  transform: translateY(-2px);
+}
+
+.feedback-item strong {
+  color: var(--champagne);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.feedback-item p {
+  color: var(--texto);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+/* MELHORIA 42 — CAMPO DE AVALIAÇÃO */
+
+#formFeedback textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+#formFeedback textarea:focus {
+  border-color: var(--dourado);
+  box-shadow: 0 0 0 3px rgba(213, 180, 119, 0.1);
+}
+
+#formFeedback input:focus {
+  border-color: var(--dourado);
+  box-shadow: 0 0 0 3px rgba(213, 180, 119, 0.1);
+}
+
+/* MELHORIA 43 — ESTRELAS DAS AVALIAÇÕES */
+
+.feedback-estrelas {
+  color: var(--dourado);
+  font-size: 1.15rem;
+  letter-spacing: 4px;
+  margin: 8px 0 12px;
+}
+
+#formFeedback {
+  display: grid;
+  gap: 16px;
+}
+
+#formFeedback button {
+  justify-self: start;
+}
+
+/* MELHORIA 45 — EQUIPE */
+
+.profissional-card {
+  overflow: hidden;
+  border: 1px solid rgba(213, 180, 119, 0.2);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #202020, #111111);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.profissional-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--dourado);
+}
+
+.profissional-card img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.profissional-card h3 {
+  color: var(--champagne);
+  margin-bottom: 8px;
+}
+
+/* MELHORIA 46 — SERVIÇOS */
+
+.servico-card {
+  background: linear-gradient(145deg, #202020, #121212);
+  border: 1px solid rgba(213, 180, 119, 0.18);
+  border-radius: 13px;
+  padding: 22px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.servico-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--dourado);
+}
+
+.servico-card h3 {
+  color: var(--champagne);
+}
+
+.servico-card p {
+  color: var(--cinza);
+  line-height: 1.6;
+}
+
+.servico-card strong {
+  color: var(--dourado);
+  font-size: 1.05rem;
+}
+
+/* MELHORIA 47 — IMAGENS DA EQUIPE */
+
+.profissional-card img {
+  aspect-ratio: 4 / 5;
+  object-position: center 25%;
+  background: #181818;
+}
+
+@media (max-width: 600px) {
+  .profissional-card img {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+/* MELHORIA 45 — CARTÕES DA EQUIPE */
+
+.card-equipe {
+  overflow: hidden;
+  border: 1px solid rgba(213, 180, 119, 0.2);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #202020, #111111);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card-equipe:hover {
+  transform: translateY(-4px);
+  border-color: var(--dourado);
+}
+
+.card-equipe img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.card-equipe h3 {
+  color: var(--champagne);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 600px) {
+  .card-equipe img {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+/* MELHORIA 46 — CARTÕES DE SERVIÇOS */
+
+.servico-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 170px;
+  padding: 24px;
+  background: linear-gradient(145deg, #202020, #121212);
+  border: 1px solid rgba(213, 180, 119, 0.18);
+  border-radius: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.servico-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--dourado);
+}
+
+.servico-card h3 {
+  color: var(--champagne);
+  margin-bottom: 9px;
+}
+
+.servico-card p {
+  color: var(--cinza);
+  line-height: 1.6;
+}
+
+.servico-preco {
+  display: block;
+  color: var(--dourado);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* MELHORIA 47 — ORGANIZAÇÃO DA EQUIPE */
+
+.card-equipe {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-equipe img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.card-equipe h3 {
+  padding: 0 18px;
+  margin-top: 18px;
+}
+
+.card-equipe p {
+  padding: 0 18px 18px;
+  color: var(--cinza);
+  line-height: 1.6;
+}
+
+/* MELHORIA 48 — PREÇOS */
+
+.servico-preco {
+  padding-top: 12px;
+  border-top: 1px solid rgba(213, 180, 119, 0.14);
+  letter-spacing: 0.02em;
+}
+
+/* MELHORIA 49 — NAVEGAÇÃO MOBILE */
+
+@media (max-width: 768px) {
+  header {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  nav a {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+
+  nav a:active {
+    color: var(--dourado);
+  }
+}
+
+/* MELHORIA 50 — BOTÕES MOBILE */
+
+@media (max-width: 600px) {
+  button,
+  .btn,
+  a.btn {
+    min-height: 44px;
+  }
+
+  #form button[type="submit"],
+  #formFeedback button {
+    width: 100%;
+  }
+
+  .btn-cancelar {
+    width: 100%;
+  }
+}
+
+/* MELHORIA 51 — LEITURA MOBILE */
+
+@media (max-width: 600px) {
+  section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  section p {
+    line-height: 1.7;
+  }
+
+  .servico-card,
+  .card-equipe,
+  .feedback-item {
+    border-radius: 12px;
+  }
+}
+
+/* MELHORIA 52 — GALERIA RESPONSIVA */
+
+.galeria img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.35s ease;
+}
+
+.galeria img:hover {
+  transform: scale(1.025);
+}
+
+@media (max-width: 600px) {
+  .galeria img {
+    min-height: 180px;
+  }
+}
+
+/* MELHORIA 55 — ANIMAÇÃO DO MENU */
+
+#menu {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#menu.aberto {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MELHORIA 56 — BOTÃO BURGER */
+
+#burger {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(213, 180, 119, 0.3);
+  border-radius: 9px;
+  background: #171717;
+  color: var(--dourado);
+  font-size: 1.35rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#burger:hover {
+  background: #252019;
+  border-color: var(--dourado);
+}
+
+#burger:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 4px;
+}
+
+/* MELHORIA 58 — NAVEGAÇÃO SUAVE */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* MELHORIA 59 — FOCO ACESSÍVEL */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--dourado);
+  outline-offset: 4px;
+}
+
+input,
+select,
+textarea {
+  scroll-margin-top: 110px;
+}
+
+/* MELHORIA 60 — LEITURA CONFORTÁVEL */
+
+body.leitura-confortavel {
+  letter-spacing: 0.025em;
+  line-height: 1.8;
+}
+
+body.alto-contraste {
+  --texto: #FFFFFF;
+  --cinza: #FFFFFF;
+  --borda: rgba(255, 255, 255, 0.65);
+}
+
+body.reduzir-movimento *,
+body.reduzir-movimento *::before,
+body.reduzir-movimento *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+/* MELHORIA 61 — ACESSIBILIDADE MOBILE */
+
+@media (max-width: 600px) {
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 16px;
+  }
+
+  a,
+  button,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+}
+
+/* CARDS DOS BARBEIROS */
+
+#equipeGrade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 45px;
+}
+
+.card-barbeiro {
+    background: #1b1b1b;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.card-barbeiro:hover {
+    transform: translateY(-8px);
+    border-color: #c9a44c;
+}
+
+.card-barbeiro img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+}
+
+.info-barbeiro {
+    padding: 22px;
+    text-align: center;
+}
+
+.info-barbeiro h3 {
+    color: #f5f0e8;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.info-barbeiro p {
+    color: #c9a44c;
+    font-size: 14px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    #equipeGrade {
+        grid-template-columns: 1fr;
+    }
+}

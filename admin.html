@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Administração | Club da Barba</title>
+
+  <link rel="stylesheet" href="./admin.css">
+</head>
+
+<body>
+
+  <main class="pagina-admin">
+
+    <!-- LOGIN -->
+    <section id="loginAdmin" class="login-container">
+
+      <div class="login-card">
+
+        <div class="logo-admin">CB</div>
+
+        <h1>Club da Barba</h1>
+        <p class="subtitulo">Painel administrativo</p>
+
+        <form id="formLogin">
+
+          <label for="emailAdmin">E-mail</label>
+          <input
+            type="email"
+            id="emailAdmin"
+            placeholder="Seu e-mail"
+            autocomplete="username"
+            required
+          >
+
+          <label for="senhaAdmin">Senha</label>
+          <input
+            type="password"
+            id="senhaAdmin"
+            placeholder="Sua senha"
+            autocomplete="current-password"
+            required
+          >
+
+          <button type="submit" id="btnEntrar">
+            Entrar no painel
+          </button>
+
+          <p id="erroLogin" class="mensagem erro" role="alert"></p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <!-- PAINEL -->
+    <section id="painelAdmin" class="admin-container" hidden>
+
+      <header class="topo-admin">
+
+        <div>
+          <span class="identificacao">CLUB DA BARBA</span>
+          <h1>Painel administrativo</h1>
+          <p>Gerenciamento de agendamentos</p>
+        </div>
+
+        <button id="btnSair" class="btn-sair" type="button">
+          Sair
+        </button>
+
+      </header>
+
+      <!-- INDICADORES -->
+      <section class="resumo">
+
+        <article class="resumo-card">
+          <span>Total de agendamentos</span>
+          <strong id="totalAgendamentos">0</strong>
+        </article>
+
+        <article class="resumo-card">
+          <span>Confirmados</span>
+          <strong id="totalConfirmados">0</strong>
+        </article>
+
+        <article class="resumo-card">
+          <span>Pendentes</span>
+          <strong id="totalPendentes">0</strong>
+        </article>
+
+        <article class="resumo-card">
+          <span>Cancelados</span>
+          <strong id="totalCancelados">0</strong>
+        </article>
+
+      </section>
+
+      <!-- AGENDAMENTOS -->
+      <section class="agendamentos-admin">
+
+        <div class="cabecalho-secao">
+          <div>
+            <h2>Agendamentos</h2>
+            <p>Consulte e gerencie as reservas dos clientes.</p>
+          </div>
+
+          <button id="btnAtualizar" type="button">
+            Atualizar
+          </button>
+        </div>
+
+        <div class="filtros">
+
+          <input
+            type="search"
+            id="buscaAgendamentos"
+            placeholder="Buscar por nome, telefone ou barbeiro..."
+          >
+
+          <select id="filtroStatus">
+            <option value="todos">Todos os status</option>
+            <option value="confirmado">Confirmados</option>
+            <option value="pendente">Pendentes</option>
+            <option value="cancelado">Cancelados</option>
+          </select>
+
+        </div>
+
+        <p id="mensagemCarregamento" class="mensagem"></p>
+
+        <div class="tabela-container">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Telefone</th>
+                <th>Barbeiro</th>
+                <th>Serviço</th>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Pagamento</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+
+            <tbody id="listaAgendamentos">
+              <tr>
+                <td colspan="9">Faça login para consultar os agendamentos.</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <footer class="rodape-admin">
+        Club da Barba | Unidade da Praça
+      </footer>
+
+    </section>
+
+  </main>
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase.js"></script>
+  <script src="./admin.js"></script>
+   <script src="script.js"></script>
+
+</body>
+</html>
