@@ -65,15 +65,44 @@ equipeGrade.innerHTML = equipe.map(barbeiro => `
 ========================================= */
 
 const servicos = [
-  { nome: "Corte adulto", duracao: 40 },
-  { nome: "Corte infantil", duracao: 40 },
-  { nome: "Barba", duracao: 40 },
-  { nome: "Corte + Barba", duracao: 80 },
-  { nome: "Sobrancelha", duracao: 20 },
-  { nome: "Pigmentação", duracao: 40 },
-  { nome: "Plano mensal", duracao: 40 }
+  { nome: "Corte adulto", duracao: 40, preco: 40 },
+  { nome: "Corte infantil", duracao: 40, preco: 40 },
+  { nome: "Barba", duracao: 40, preco: 40 },
+  { nome: "Corte + Barba", duracao: 80, preco: 80 },
+  { nome: "Sobrancelha", duracao: 20, preco: 20 },
+  { nome: "Pigmentação", duracao: 40, preco: 40 },
+  { nome: "Plano mensal", duracao: 40, preco: null }
 ];
 
+
+/* =========================================
+   3.1. EXIBIR SERVIÇOS NO SITE
+========================================= */
+
+function renderizarServicos() {
+  const tabela = document.getElementById("tabela");
+
+  if (!tabela) return;
+
+  tabela.innerHTML = servicos.map(servico => `
+    <article class="servico-card">
+      <div>
+        <h3>${escaparHTML(servico.nome)}</h3>
+        <p>${servico.duracao} minutos</p>
+      </div>
+
+      <strong class="servico-preco">
+        ${
+          servico.preco !== null
+            ? `R$ ${servico.preco.toFixed(2).replace(".", ",")}`
+            : "Sob consulta"
+        }
+      </strong>
+    </article>
+  `).join("");
+}
+
+renderizarServicos();
 
 /* =========================================
    4. ELEMENTOS
